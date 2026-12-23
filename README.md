@@ -27,7 +27,7 @@ stability using only their chemical formula as a low-cost, high speed prioritiza
   more likely synthesizable compositions. A common threshold for stability is set at 0.1eV/atom.
 
 ## Key methodological findings
-Two issues surfaced during development:
+Three findings from development:
 1. **Feature leakage via spacegroup number.** Earlier versions (V4-V6) included the
    DFT-measured spacegroup number as a feature. This is structural
    information that is unknowable for an uncharacterized
@@ -46,6 +46,11 @@ Two issues surfaced during development:
    by selecting the lowest-energy polymorph per
    composition, which is also the physically meaningful target for
    stability specifically.
+3. **Bayesian optimization tied with random search.** V7 now tunes XGBoost with Optuna instead of `RandomizedSearchCV`,
+   using folds grouped by formula so that no formula is in both training and test data. With the same 30 trials and folds
+   over 5 seeds, nested cross-validation gave a held-out MAE of 0.072 eV/atom for both searches, against 0.074 for default
+   settings. The dataset is likely too small (228 training formulas) for better tuning to show. The figures under Results
+   predate this change and came from random folds, so they are more optimistic.
 ## Results
 XGBoost achieved a cross-validated R² of ~0.61 -0.64 and a MAE (mean absolute error) of
 ~0.047 eV/atom on a showcase set of candidate compositions. This error is not evenly distributed. In V7, the one mixed halide-oxygen candidate in our showcase 
@@ -73,6 +78,6 @@ I'd genuinely welcome technical feedback, whether on the modeling choices, the d
 ## Requirements
 
 ```bash
-pip install pandas numpy scikit-learn xgboost matplotlib matminer pymatgen mp-api python-dotenv 
+pip install pandas numpy scikit-learn xgboost matplotlib matminer pymatgen mp-api python-dotenv optuna 
 ```
 A free Materials Project API key (only needed if re-querying live data rather than using the included CSV snapshot). Set as `MP_API_KEY` in a `.env` file in the project root.
