@@ -1,0 +1,13 @@
+# Python 3.13. The versions the V3 to V7 outputs were generated with
+pandas==2.3.3
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+xgboost==3.5.0
+matplotlib==3.11.2
+matminer==0.10.1
+pymatgen==2026.10.24
+mp-api==0.47.3
+python-dotenv==1.2.4
+jupyter==1.1.1
+ipykernel==7.4.0
