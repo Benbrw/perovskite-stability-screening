@@ -66,6 +66,9 @@ The notebooks, detailed V1-V7, provide my progression of exploration through the
 The most recent notebook version, V7 is the most updated version, but you can trial other versions to see the progression.
 I kept all versions there to showcase the project development. 
 
+V8 is a separate experiment that builds on the same dataset. It simulates Bayesian optimization for choosing which candidate to
+check next, and compares it with random picking. It runs from the included CSV and takes about 6 minutes on 4 cores.
+
 ## Feedback
 This project reflects my ongoing learning in materials informatics and applied ML.
 I'd genuinely welcome technical feedback, whether on the modeling choices, the domain framing, or anything I've missed.
