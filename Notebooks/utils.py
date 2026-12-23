@@ -123,12 +123,18 @@ def compute_tolerance_factor(composition):
         Arad = ionic_radii[A]
         Brad = ionic_radii[B]
         Xrad = ionic_radii[X]
-        gtf = (Arad + Xrad)/(np.sqrt(2*(Brad + Xrad)))
+        # t = (r_A + r_X) / (sqrt(2) * (r_B + r_X)). Only the 2 is inside the square root
+        gtf = (Arad + Xrad)/(np.sqrt(2)*(Brad + Xrad))
 
         return gtf
     except:
         # If any error occurs, just return NaN
         return np.nan
 
-# For training purposes we do not want to omit different entries of the same formula. In fact they are more valuable
-# To make our data comparison at the end make sense, we must compress the features to have a single values correspondign to a single formula
+# Keep one row per formula: the polymorph with the lowest energy above hull (the ground state)
+# Our features come from the formula alone, so every polymorph of a formula has identical features.
+# Keeping them all would let copies of a formula land in both the training and the test folds.
+def keep_ground_state(df):
+    lowest = df.sort_values("energy_above_hull", kind="stable").drop_duplicates("formula")
+    # Return to the original row order
+    return lowest.sort_index()
